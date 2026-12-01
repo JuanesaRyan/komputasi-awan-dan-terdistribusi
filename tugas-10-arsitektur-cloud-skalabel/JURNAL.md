@@ -10,7 +10,9 @@
 - Distribusi request per instance: ...
 
 ## Hasil Vertical Scaling (1 instance besar)
-- Latensi/kegagalan dibanding horizontal: ...
+- Konfigurasi: `docker run -d --name vertical -p 8080:8000 -e INSTANCE_ID=vertical -e PORT=8000 --cpus=2 --memory=1g <image>`.
+- Hasil: 300 request ke `vertical` semua sukses, ERROR = 0, selesai 0,72 detik.
+- Dibanding horizontal (0,86 dtk untuk 3 instance, 0,75 dtk untuk 4 instance): vertical sedikit lebih cepat. Perlu dicatat vertical dijalankan tanpa Nginx, jadi tidak ada overhead proxy, dan beban masih terlalu ringan untuk membuat 1 instance jenuh.
 
 ## Log Penggunaan AI (Level 2)
 
